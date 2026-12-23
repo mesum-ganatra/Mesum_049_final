@@ -1,0 +1,13 @@
+// Connects each URL and method to its controller function
+const express = require('express');
+const controller = require('../controllers/taskController');
+
+const router = express.Router();
+
+router.get('/', controller.getTasks);
+router.get('/:id', controller.getTask);
+router.post('/', controller.createTask);
+router.patch('/:id', controller.updateTask);
+router.delete('/:id', controller.deleteTask);
+
+module.exports = router;
