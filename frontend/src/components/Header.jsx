@@ -5,7 +5,7 @@ export default function Header({ pendingCount }) {
       <div className="brand">
         <span className="logo" aria-hidden="true">✓</span>
         <div>
-          <h1>StudyFlow</h1>
+          <h1>Tasko</h1>
           <p>Plan your work, finish on time</p>
         </div>
       </div>

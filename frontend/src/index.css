@@ -99,3 +99,38 @@ button.toggle { color: #166534; background: #f0fdf4; border-color: #bbf7d0; }
   .summary { gap: 8px; }
   .stat small { display: none; }
 }
+
+/* Use the full width of the screen */
+.header { padding: 16px 32px; }
+.summary, .layout { max-width: none; padding-left: 32px; padding-right: 32px; }
+.layout { grid-template-columns: 360px minmax(0, 1fr); }
+
+/* Task cards sit side by side when there is room */
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); align-content: start; }
+.list > .filter-bar, .list > .error-box, .list > .note { grid-column: 1 / -1; }
+.card-foot { margin-top: auto; }
+
+@media (max-width: 720px) {
+  .header { padding: 16px; }
+  .summary, .layout { padding-left: 16px; padding-right: 16px; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Summary cards with an icon on the right */
+.stat { flex-direction: row; justify-content: space-between; align-items: center; }
+.stat > div { display: flex; flex-direction: column; }
+.stat strong { font-size: 32px; line-height: 1.2; }
+.stat-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; font-style: normal; font-size: 22px; background: #eef2ff; color: var(--indigo); }
+.stat.pending .stat-icon { background: #fef3e2; color: var(--amber); }
+.stat.completed .stat-icon { background: #e3f6e8; color: var(--green); }
+
+/* Form row and due date warning */
+.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; }
+.warning { margin-left: 8px; color: var(--red); font-size: 12px; }
+.card { transition: box-shadow 0.15s; }
+.card:hover { box-shadow: 0 6px 16px rgba(30, 42, 90, 0.14); }
+
+@media (max-width: 720px) {
+  .stat-icon { display: none; }
+  .stat strong { font-size: 26px; }
+}

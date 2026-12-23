@@ -59,6 +59,8 @@ export default function TaskForm({ task, onSave, onCancel }) {
         {errors.description && <small>{errors.description}</small>}
       </label>
 
+      {/* Priority and due date share one row */}
+      <div className="row">
       <label>
         Priority
         <select name="priority" value={values.priority} onChange={handleChange}>
@@ -73,6 +75,7 @@ export default function TaskForm({ task, onSave, onCancel }) {
         <input type="date" name="dueDate" value={values.dueDate} onChange={handleChange} />
         {errors.dueDate && <small>{errors.dueDate}</small>}
       </label>
+      </div>
 
       <label>
         Status
