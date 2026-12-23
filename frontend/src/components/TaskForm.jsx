@@ -48,14 +48,14 @@ export default function TaskForm({ task, onSave, onCancel }) {
       <h2>{task ? 'Edit task' : 'New task'}</h2>
 
       <label>
-        Title
-        <input name="title" value={values.title} onChange={handleChange} />
+        <span>Title <span className="required">*</span></span>
+        <input placeholder="e.g. Complete algorithms worksheet" name="title" value={values.title} onChange={handleChange} />
         {errors.title && <small>{errors.title}</small>}
       </label>
 
       <label>
-        Description
-        <textarea name="description" rows="3" value={values.description} onChange={handleChange} />
+        <span>Description <span className="required">*</span></span>
+        <textarea placeholder="Add notes or submission details..." name="description" rows="3" value={values.description} onChange={handleChange} />
         {errors.description && <small>{errors.description}</small>}
       </label>
 
@@ -69,7 +69,7 @@ export default function TaskForm({ task, onSave, onCancel }) {
       </label>
 
       <label>
-        Due date
+        <span>Due date <span className="required">*</span></span>
         <input type="date" name="dueDate" value={values.dueDate} onChange={handleChange} />
         {errors.dueDate && <small>{errors.dueDate}</small>}
       </label>
